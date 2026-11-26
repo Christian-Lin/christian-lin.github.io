@@ -1,131 +1,146 @@
-(function($) {
+// Christian Lin portfolio - vanilla JS (no jQuery). Loaded with `defer`.
+(function () {
+    'use strict';
 
-    // Remove no-js class
-    $('html').removeClass('no-js');
+    // ---------- Consent (Google Consent Mode v2, basic mode) ----------
+    // GTM is NOT loaded until the visitor accepts. Choice is remembered per browser.
+    var GTM_ID = 'GTM-N2DTN4B7';
+    var KEY = 'cl-consent';
+    var banner = document.getElementById('consent');
+    var gtmLoaded = false;
 
-    // Animate to section when nav is clicked
-    $('header a').click(function(e) {
+    function readChoice() {
+        try { return localStorage.getItem(KEY); } catch (e) { return null; }
+    }
+    function saveChoice(v) {
+        try { localStorage.setItem(KEY, v); } catch (e) { /* storage blocked: ask again next visit */ }
+    }
 
-        // Treat as normal link if no-scroll class
-        if ($(this).hasClass('no-scroll')) return;
+    function loadGTM() {
+        if (gtmLoaded) return;
+        gtmLoaded = true;
+        window.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtm.js?id=' + GTM_ID;
+        document.head.appendChild(s);
+    }
 
-        e.preventDefault();
-        var heading = $(this).attr('href');
-        var scrollDistance = $(heading).offset().top;
-
-        $('html, body').animate({
-            scrollTop: scrollDistance + 'px'
-        }, Math.abs(window.pageYOffset - $(heading).offset().top) / 3);
-
-        // Hide the menu once clicked if mobile
-        if ($('header').hasClass('active')) {
-            $('header, body').removeClass('active');
+    function applyChoice(v) {
+        if (v === 'granted') {
+            gtag('consent', 'update', { analytics_storage: 'granted' });
+            loadGTM();
+        } else {
+            gtag('consent', 'update', { analytics_storage: 'denied' });
         }
-    });
+    }
 
-    // Scroll to top
-    $('#to-top').click(function() {
-        $('html, body').animate({
-            scrollTop: 0
-        }, 500);
-    });
+    var stored = readChoice();
+    if (stored) {
+        applyChoice(stored);
+    } else if (banner) {
+        banner.hidden = false;
+    }
 
-    // Scroll to first element
-    $('#lead-down span').click(function() {
-        var scrollDistance = $('#lead').next().offset().top;
-        $('html, body').animate({
-            scrollTop: scrollDistance + 'px'
-        }, 500);
-    });
-
-    // Create timeline
-    $('#experience-timeline').each(function() {
-
-        $this = $(this); // Store reference to this
-        $userContent = $this.children('div'); // user content
-
-        // Create each timeline block
-        $userContent.each(function() {
-            $(this).addClass('vtimeline-content').wrap('<div class="vtimeline-point"><div class="vtimeline-block"></div></div>');
+    if (banner) {
+        banner.addEventListener('click', function (e) {
+            var btn = e.target.closest('[data-consent]');
+            if (!btn) return;
+            var v = btn.getAttribute('data-consent');
+            saveChoice(v);
+            applyChoice(v);
+            banner.hidden = true;
         });
+    }
 
-        // Add icons to each block
-        $this.find('.vtimeline-point').each(function() {
-            $(this).prepend('<div class="vtimeline-icon"><i class="fa fa-map-marker"></i></div>');
+    var settings = document.getElementById('cookie-settings');
+    if (settings && banner) {
+        settings.addEventListener('click', function () {
+            banner.hidden = false;
+            var first = banner.querySelector('button');
+            if (first) first.focus();
         });
+    }
 
-        // Add dates to the timeline if exists
-        $this.find('.vtimeline-content').each(function() {
-            var date = $(this).data('date');
-            if (date) { // Prepend if exists
-                $(this).parent().prepend('<span class="vtimeline-date">'+date+'</span>');
+    // ---------- GA4 custom event: which <details> sections get opened ----------
+    document.addEventListener('click', function (e) {
+        var summary = e.target.closest('summary');
+        if (!summary || !summary.id) return;
+        window.dataLayer.push({ event: 'summaryClick', clickID: summary.id });
+    });
+
+    // ---------- Mobile navigation ----------
+    var toggle = document.querySelector('.nav-toggle');
+    var nav = document.getElementById('site-nav');
+
+    function setNav(open) {
+        toggle.setAttribute('aria-expanded', String(open));
+        nav.classList.toggle('is-open', open);
+    }
+
+    if (toggle && nav) {
+        toggle.addEventListener('click', function () {
+            setNav(toggle.getAttribute('aria-expanded') !== 'true');
+        });
+        nav.addEventListener('click', function (e) {
+            if (e.target.closest('a')) setNav(false);
+        });
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+                setNav(false);
+                toggle.focus();
             }
         });
+    }
 
-    });
-
-    // Open mobile menu
-    $('#mobile-menu-open').click(function() {
-        $('header, body').addClass('active');
-    });
-
-    // Close mobile menu
-    $('#mobile-menu-close').click(function() {
-        $('header, body').removeClass('active');
-    });
-
-    // Load additional projects
-    $('#view-more-projects').click(function(e){
-        e.preventDefault();
-        $(this).fadeOut(300, function() {
-            $('#more-projects').fadeIn(300);
+    // ---------- Current section highlight in nav ----------
+    var links = document.querySelectorAll('.nav-list a');
+    if ('IntersectionObserver' in window && links.length) {
+        var byId = {};
+        links.forEach(function (a) { byId[a.getAttribute('href').slice(1)] = a; });
+        var observer = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                if (!entry.isIntersecting) return;
+                links.forEach(function (a) { a.removeAttribute('aria-current'); });
+                var a = byId[entry.target.id];
+                if (a) a.setAttribute('aria-current', 'true');
+            });
+        }, { rootMargin: '-45% 0px -50% 0px' });
+        var hero = document.getElementById('top');
+        if (hero) observer.observe(hero); // hero in view = no section marked
+        Object.keys(byId).forEach(function (id) {
+            var el = document.getElementById(id);
+            if (el) observer.observe(el);
         });
-    });
-
-})(jQuery);
-
-window.addEventListener("DOMContentLoaded", function() {
-
-    // get the form elements defined in your form HTML above
-    
-    var form = document.getElementById("contact-form");
-    var button = document.getElementById("sendMessage");
-    var status = document.getElementById("form-status");
-
-    // Success and Error functions for after the form is submitted
-    
-    function success() {
-      form.reset();
-      button.style = "display: none ";
-      status.innerHTML = "<span style='color: white;'>Thank you for your email. I'll be in touch promptly!</span>";
     }
 
-    function error() {
-      status.innerHTML = "<span style='color: white;'>Oops! There was a problem. Please try again.</span>";
+    // ---------- Footer year ----------
+    var year = document.getElementById('year');
+    if (year) year.textContent = new Date().getFullYear();
+
+    // ---------- Contact form (Formspree) ----------
+    var form = document.getElementById('contact-form');
+    var status = document.getElementById('form-status');
+    var button = document.getElementById('sendMessage');
+
+    if (form && status && window.fetch) {
+        form.addEventListener('submit', function (e) {
+            e.preventDefault();
+            button.disabled = true;
+            status.textContent = 'Sending...';
+            fetch(form.action, {
+                method: 'POST',
+                body: new FormData(form),
+                headers: { Accept: 'application/json' }
+            }).then(function (res) {
+                if (!res.ok) throw new Error(res.status);
+                form.reset();
+                button.hidden = true;
+                status.textContent = "Thank you for your email. I'll be in touch promptly!";
+            }).catch(function () {
+                button.disabled = false;
+                status.textContent = 'Oops! There was a problem. Please try again.';
+            });
+        });
     }
-
-    // handle the form submission event
-
-    form.addEventListener("submit", function(ev) {
-      ev.preventDefault();
-      var data = new FormData(form);
-      ajax(form.method, form.action, data, success, error);
-    });
-  });
-  
-  // helper function for sending an AJAX request
-
-  function ajax(method, url, data, success, error) {
-    var xhr = new XMLHttpRequest();
-    xhr.open(method, url);
-    xhr.setRequestHeader("Accept", "application/json");
-    xhr.onreadystatechange = function() {
-      if (xhr.readyState !== XMLHttpRequest.DONE) return;
-      if (xhr.status === 200) {
-        success(xhr.response, xhr.responseType);
-      } else {
-        error(xhr.status, xhr.response, xhr.responseType);
-      }
-    };
-    xhr.send(data);
-  }
+})();
