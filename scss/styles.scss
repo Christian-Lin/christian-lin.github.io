@@ -61,9 +61,9 @@
 @media (prefers-color-scheme: dark) {
   :root {
     --bg: #0e1420;
-    --bg-alt: #131a28;
-    --surface: #1a2232;
-    --border: #2a3446;
+    --bg-alt: #161f30;
+    --surface: #1e2839;
+    --border: #2e394d;
     --heading: #eef2f7;
     --text: #c8d0db;
     --muted: #a1acba;
@@ -251,6 +251,8 @@ a:hover { color: var(--accent-hover); }
 .highlights {
   position: relative; z-index: 2;
   margin-top: calc(var(--space-7) * -1);
+  // top part overlaps the hero; the rest continues into the Experience section's background
+  background: linear-gradient(to bottom, transparent var(--space-7), var(--bg-alt) var(--space-7));
 }
 
 .highlight-list {
@@ -265,7 +267,7 @@ a:hover { color: var(--accent-hover); }
   box-shadow: var(--shadow);
   padding: var(--space-5);
   .num { display: block; font-size: var(--step-3); font-weight: 900; color: var(--accent); line-height: 1.1; }
-  .label { display: block; margin-top: var(--space-2); color: var(--text); font-size: var(--step--1); }
+  .label { display: block; margin-top: var(--space-2); color: var(--muted); font-size: var(--step-0); line-height: 1.5; }
 }
 
 // ---------- 7. Sections ----------
@@ -284,10 +286,7 @@ a:hover { color: var(--accent-hover); }
 }
 
 // ---------- 8. About ----------
-.about-grid {
-  display: grid; gap: var(--space-6);
-  @media (min-width: 52rem) { grid-template-columns: 1fr 2fr; }
-}
+.about-grid > :last-child { max-width: 50rem; }
 
 .lead { font-size: var(--step-1); line-height: 1.55; color: var(--heading); margin-bottom: var(--space-5); max-width: 62ch; }
 .tagline { font-size: var(--step-1); margin-bottom: var(--space-5); }
@@ -348,20 +347,20 @@ details[open] > summary::after { transform: rotate(-135deg) translateY(-2px); }
   > ul { margin-bottom: 0; }
   details { margin-top: var(--space-3); }
   details ul { margin-bottom: var(--space-3); }
-  // readable line length (~70 characters)
-  > :not(.meta) { max-width: 70ch; }
+  // readable line length
+  > :not(.meta) { max-width: 75ch; }
 
   // desktop: dates in their own column so they scan top to bottom
   @media (min-width: 60rem) {
     display: grid;
-    grid-template-columns: 12.5rem minmax(0, 1fr);
+    grid-template-columns: 10rem minmax(0, 1fr);
     column-gap: var(--space-5);
     > * { grid-column: 2; }
     .meta { grid-column: 1; grid-row: 1 / span 6; margin: 0.2rem 0 0; }
+    // narrow date column: break only at the dash, never inside a date
+    .meta time { white-space: nowrap; }
   }
 }
-
-.timeline, .group-title, details.earlier { max-width: 64rem; }
 
 .group-title {
   font-size: var(--step-1); margin: 0 0 var(--space-4);
@@ -381,22 +380,36 @@ details.earlier {
 .skill-groups {
   display: grid; gap: var(--space-5);
   grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  // five groups: one row on wide screens instead of 4 + 1
+  // subgrid keeps the chip rows aligned when some headings wrap to two lines
+  @media (min-width: 70rem) {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    column-gap: var(--space-5); row-gap: 0;
+    > div { display: grid; grid-row: span 2; grid-template-rows: subgrid; }
+  }
   h3 { font-size: var(--step-0); margin-bottom: var(--space-3); }
 }
 
 .chips {
   list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: var(--space-2);
+  align-content: flex-start; align-items: flex-start;
   li + li { margin-top: 0; }
   li {
     background: var(--chip); color: var(--heading);
-    padding: var(--space-1) var(--space-3); border-radius: 999px; font-size: var(--step--1);
+    // 1rem radius = pill on one line, rounded rectangle when a long label wraps
+    padding: var(--space-1) var(--space-3); border-radius: 1rem; font-size: var(--step--1); line-height: 1.45;
   }
 }
 
 // ---------- 11. Education ----------
+// flex instead of grid so an incomplete last row is centred, not left-aligned
 .cards {
-  display: grid; gap: var(--space-5);
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+  display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-5);
+  > * {
+    flex: 1 1 min(100%, 19rem);
+    @media (min-width: 42rem) { max-width: calc((100% - var(--space-5)) / 2); }
+    @media (min-width: 64rem) { max-width: calc((100% - 2 * var(--space-5)) / 3); }
+  }
 }
 
 .card {
@@ -408,12 +421,15 @@ details.earlier {
 }
 
 // ---------- 12. Projects ----------
-.projects { grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr)); }
-
 .project {
   display: flex; flex-direction: column;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  &:hover {
+    border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
+    box-shadow: 0 2px 4px rgba(16, 24, 40, 0.08), 0 10px 28px rgba(16, 24, 40, 0.12);
+  }
   .project-top { display: flex; gap: var(--space-4); align-items: center; margin-bottom: var(--space-4); }
-  img { width: 5.5rem; height: 5.5rem; object-fit: cover; border-radius: var(--radius-sm); }
+  img { width: 7rem; height: 7rem; object-fit: cover; border-radius: var(--radius-sm); border: 1px solid var(--border); }
   .stack { color: var(--muted); font-size: var(--step--1); }
   ul { margin-bottom: var(--space-4); }
   .project-link { margin-top: auto; font-weight: 700; }
