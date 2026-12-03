@@ -10,9 +10,10 @@
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-SyHs3NOq1NIjnetpSE9bTvsbyrvWm0P5Bi6QSwr0bU0=' https://*.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; connect-src 'self' https://formspree.io https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; font-src 'self'; form-action https://formspree.io; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <title>Christian Lin | Analytics &amp; BI Leader</title>
-    <meta name="description" content="Christian Lin, Analytics &amp; BI leader. Most recently Analytics Associate Director at Spark Foundry (Publicis Groupe). Power BI dashboards, KPI frameworks and data governance.">
+    <meta name="description" content="Christian Lin, Analytics &amp; BI leader in London. Most recently Analytics Associate Director at Spark Foundry (Publicis Groupe). Power BI dashboards, KPI frameworks and data governance.">
     <link rel="canonical" href="https://christian-lin.github.io/">
-    <meta name="theme-color" content="#0f2c4c">
+    <meta name="theme-color" content="#f7f8fa" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#0e1520" media="(prefers-color-scheme: dark)">
 
     <!-- Open Graph / social sharing -->
     <meta property="og:type" content="profile">
@@ -64,7 +65,7 @@
     </script>
 </head>
 <body>
-    <!-- Inline SVG icons (replace Font Awesome 4) -->
+    <!-- Inline SVG icons -->
     <svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true">
         <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></symbol>
         <symbol id="i-close" viewBox="0 0 24 24"><path d="M18.3 5.7 12 12l6.3 6.3-1.4 1.4L10.6 13.4 4.3 19.7 2.9 18.3 9.2 12 2.9 5.7 4.3 4.3l6.3 6.3 6.3-6.3z"/></symbol>
@@ -87,10 +88,10 @@
             <nav class="site-nav" id="site-nav" aria-label="Main">
                 <ul class="nav-list">
                     <li><a href="#experience">Experience</a></li>
+                    <li><a href="#projects">Projects</a></li>
                     <li><a href="#skills">Skills</a></li>
                     <li><a href="#about">About</a></li>
                     <li><a href="#education">Education</a></li>
-                    <li><a href="#projects">Projects</a></li>
                     <li><a href="#contact">Contact</a></li>
                 </ul>
             </nav>
@@ -99,50 +100,64 @@
 
     <main id="main">
         <section class="hero" id="top" aria-labelledby="hero-name">
-            <picture class="hero-bg">
-                <source type="image/avif" srcset="images/lead-bg-768.avif 768w, images/lead-bg-1280.avif 1280w, images/lead-bg-1920.avif 1920w" sizes="100vw">
-                <source type="image/webp" srcset="images/lead-bg-768.webp 768w, images/lead-bg-1280.webp 1280w, images/lead-bg-1920.webp 1920w" sizes="100vw">
-                <img src="images/lead-bg-1280.webp" alt="" width="1920" height="1280" fetchpriority="high" decoding="async">
-            </picture>
             <div class="container">
-                <h1 id="hero-name">Christian Lin</h1>
-                <p class="hero-role">Analytics &amp; BI Leader</p>
-                <p class="hero-org"><span>Most recently Analytics Associate Director,</span> <span>Spark Foundry (Publicis Groupe)</span></p>
-                <div class="hero-actions">
-                    <!-- Resume: to swap the file, only replace the ID after "id=" -->
-                    <a id="resume_download" class="btn btn-primary" href="https://drive.google.com/uc?export=download&amp;id=1Ye2jLxVnWlTLhgVDclq8N7Y6BA-yrtj8">
-                        <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg> Download Resume
-                    </a>
-                    <a class="btn btn-ghost" href="#contact">Contact Me</a>
+                <div class="hero-text">
+                    <h1 id="hero-name">Christian Lin</h1>
+                    <p class="hero-role">Analytics &amp; BI leader</p>
+                    <p class="hero-lede">Most recently Analytics Associate Director at Spark Foundry (Publicis Groupe), where I led a 6-person data team and set the KPI frameworks and reporting standards used in 10+ markets.</p>
+                    <p class="status"><span class="status-dot" aria-hidden="true"></span>Available now for Analytics and BI lead roles in London</p>
+                    <div class="hero-actions">
+                        <!-- Resume: to swap the file, only replace the ID after "id=" -->
+                        <a id="resume_download" class="btn btn-primary" href="https://drive.google.com/uc?export=download&amp;id=1Ye2jLxVnWlTLhgVDclq8N7Y6BA-yrtj8">
+                            <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg> Download resume
+                        </a>
+                        <a class="btn btn-outline" href="#contact">Contact me</a>
+                    </div>
                 </div>
+
+                <!-- Career chart. Months are counted from January 2014 (0) to December 2026 (156):
+                     --s = start month, --e = end month. -->
+                <figure class="career" aria-labelledby="career-cap">
+                    <figcaption id="career-cap">
+                        <span class="career-title">Career, 2014 to 2026</span>
+                        <span class="legend" aria-hidden="true">
+                            <span class="k k-fin">Finance</span>
+                            <span class="k k-break">Break and retraining</span>
+                            <span class="k k-data">Data and analytics</span>
+                        </span>
+                    </figcaption>
+                    <ol class="gantt">
+                        <li class="fin" style="--s:0;--e:31"><span class="g-label">Investment Analyst, Grupo Genera</span><span class="g-track"><span class="g-bar"></span><span class="visually-hidden">: finance, January 2014 to August 2016</span></span></li>
+                        <li class="fin" style="--s:31;--e:51"><span class="g-label">Senior Financial Analyst, Accenture</span><span class="g-track"><span class="g-bar"></span><span class="visually-hidden">: finance, August 2016 to April 2018</span></span></li>
+                        <li class="break" style="--s:51;--e:64"><span class="g-label">Career break, 40+ countries</span><span class="g-track"><span class="g-bar"></span><span class="visually-hidden">: April 2018 to May 2019</span></span></li>
+                        <li class="fin" style="--s:64;--e:73"><span class="g-label">Finance contracts, Sydney</span><span class="g-track"><span class="g-bar"></span><span class="visually-hidden">: finance, May 2019 to February 2020</span></span></li>
+                        <li class="break" style="--s:73;--e:81"><span class="g-label">Full Stack Nanodegree, Udacity</span><span class="g-track"><span class="g-bar"></span><span class="visually-hidden">: retraining, February to October 2020</span></span></li>
+                        <li class="data" style="--s:81;--e:93"><span class="g-label">Data Analyst &amp; Developer, AIM Internet</span><span class="g-track"><span class="g-bar"></span><span class="visually-hidden">: data, October 2020 to October 2021</span></span></li>
+                        <li class="data" style="--s:93;--e:111"><span class="g-label">Digital Data Analyst, MOI Global</span><span class="g-track"><span class="g-bar"></span><span class="visually-hidden">: data, October 2021 to April 2023</span></span></li>
+                        <li class="data" style="--s:112;--e:135"><span class="g-label">Web Data Analyst, Blexr</span><span class="g-track"><span class="g-bar"></span><span class="visually-hidden">: data, May 2023 to April 2025</span></span></li>
+                        <li class="data" style="--s:136;--e:154"><span class="g-label">Analytics Associate Director, Spark Foundry</span><span class="g-track"><span class="g-bar"></span><span class="visually-hidden">: data, May 2025 to October 2026</span></span></li>
+                    </ol>
+                    <div class="g-axis" aria-hidden="true">
+                        <span style="--m:0">2014</span><span style="--m:24">2016</span><span style="--m:48">2018</span><span style="--m:72">2020</span><span style="--m:96">2022</span><span style="--m:120">2024</span><span style="--m:144">2026</span>
+                    </div>
+                </figure>
             </div>
         </section>
 
-        <section class="highlights" aria-label="Highlights">
-            <div class="container">
-                <ul class="highlight-list">
-                    <li class="highlight"><span class="num">6-person</span><span class="label">Data &amp; Analytics team led across Analytics, Dashboard Dev, and Data Governance (Spark Foundry)</span></li>
-                    <li class="highlight"><span class="num">10+</span><span class="label">international markets using the KPI frameworks and reporting standards I designed (Spark Foundry)</span></li>
-                    <li class="highlight"><span class="num">40%</span><span class="label">YoY conversion increase that my GA4 and commercial data analysis contributed to (Blexr)</span></li>
-                </ul>
-            </div>
-        </section>
-
-
-        <section class="section section-alt" id="experience" aria-labelledby="experience-h">
+        <section class="section" id="experience" aria-labelledby="experience-h">
             <div class="container">
                 <div class="section-head">
                     <h2 id="experience-h">Experience</h2>
-                    <p>For additional information, please download my resume above. References available on request.</p>
+                    <p>The full detail is in my resume. References are available on request.</p>
                 </div>
 
-                <h3 class="group-title">Data &amp; Analytics <span>2020 - 2026</span></h3>
-                <ol class="timeline">
+                <h3 class="group-title">Data and analytics <span>2020 to 2026</span></h3>
+                <ol class="roles">
                     <li>
                         <article class="role">
-                            <p class="meta"><time datetime="2025-05">May 2025</time> - <time datetime="2026-10">October 2026</time></p>
+                            <p class="meta"><time datetime="2025-05">May 2025</time> – <time datetime="2026-10">Oct 2026</time></p>
                             <h3>Analytics Associate Director</h3>
-                            <p class="org">Spark Foundry (Publicis Groupe) | London</p>
+                            <p class="org">Spark Foundry (Publicis Groupe), London</p>
                             <ul>
                                 <li>Led a 6-person Data &amp; Analytics team across Analytics, Dashboard Dev, and Data Governance, supporting global clients including Meta, Abbott, and Marriott.</li>
                                 <li>Directed the development of multi-market Power BI and Datorama reporting solutions, consolidating data from digital, programmatic, social, search, and offline sources into single-source-of-truth dashboards.</li>
@@ -161,9 +176,9 @@
                     </li>
                     <li>
                         <article class="role">
-                            <p class="meta"><time datetime="2023-05">May 2023</time> - <time datetime="2025-04">April 2025</time></p>
+                            <p class="meta"><time datetime="2023-05">May 2023</time> – <time datetime="2025-04">Apr 2025</time></p>
                             <h3>Web Data Analyst</h3>
-                            <p class="org">Blexr | London, United Kingdom</p>
+                            <p class="org">Blexr, London</p>
                             <p class="summary">Lead Web Data Analyst focused on traffic analysis with Google Analytics 4 and Tableau, optimising web and commercial performance, enabling A/B testing, and automating reporting channels.</p>
                             <ul>
                                 <li>Analysed web and commercial data (GA4, Tableau), identifying user behaviour patterns resulting in product optimisations and a 40% YoY conversion increase.</li>
@@ -182,9 +197,9 @@
                     </li>
                     <li>
                         <article class="role">
-                            <p class="meta"><time datetime="2021-10">October 2021</time> - <time datetime="2023-04">April 2023</time></p>
+                            <p class="meta"><time datetime="2021-10">Oct 2021</time> – <time datetime="2023-04">Apr 2023</time></p>
                             <h3>Digital Data Analyst</h3>
-                            <p class="org">MOI Global | London, United Kingdom</p>
+                            <p class="org">MOI Global, London</p>
                             <p class="summary">Analytics and reporting lead, managing reporting processes and automation in NAM, EMEA, &amp; APAC, across several channels (paid search, paid social, programmatic media, &amp; content syndication).</p>
                             <ul>
                                 <li>Built a templatised dashboard process on Data Studio, Datorama, Tableau, and TapClicks, unifying channels and automating queries, improving the media team's reporting efficiency by up to ~60%.</li>
@@ -202,9 +217,9 @@
                     </li>
                     <li>
                         <article class="role">
-                            <p class="meta"><time datetime="2020-10">October 2020</time> - <time datetime="2021-10">October 2021</time></p>
+                            <p class="meta"><time datetime="2020-10">Oct 2020</time> – <time datetime="2021-10">Oct 2021</time></p>
                             <h3>Data Analyst &amp; Developer</h3>
-                            <p class="org">AIM Internet | Birmingham, United Kingdom</p>
+                            <p class="org">AIM Internet, Birmingham</p>
                             <ul>
                                 <li>Improved the reporting efficiency of the company by more than 70% by automating Google Data Studio reports tied to Google Analytics &amp; Social Media sources (Facebook, Instagram, Twitter, LinkedIn, Google My Business).</li>
                                 <li>Provided tech support for marketing database APIs (access &amp; visualisation).</li>
@@ -214,8 +229,8 @@
                     </li>
                     <li>
                         <article class="role">
-                            <p class="meta"><time datetime="2020-02">February 2020</time> - <time datetime="2020-10">October 2020</time></p>
-                            <h3>Transition into tech industry</h3>
+                            <p class="meta"><time datetime="2020-02">Feb 2020</time> – <time datetime="2020-10">Oct 2020</time></p>
+                            <h3>Retraining for data and tech</h3>
                             <p class="org">Udacity</p>
                             <ul>
                                 <li><a href="https://confirm.udacity.com/A2A3GKYW" target="_blank" rel="noopener">Full Stack Web Development Nanodegree</a></li>
@@ -226,46 +241,46 @@
                 </ol>
 
                 <details class="earlier">
-                    <summary id="earlier-career">Earlier career: Finance <span>2014 - 2020 | 4 roles + career break</span></summary>
-                    <ol class="timeline">
+                    <summary id="earlier-career">Earlier career in finance <span>2014 to 2020, 4 roles and a career break</span></summary>
+                    <ol class="roles">
                         <li>
                             <article class="role">
-                                <p class="meta"><time datetime="2019-12">December 2019</time> - <time datetime="2020-02">February 2020</time></p>
+                                <p class="meta"><time datetime="2019-12">Dec 2019</time> – <time datetime="2020-02">Feb 2020</time></p>
                                 <h3>Accounts Payable Officer (Contractor)</h3>
-                                <p class="org">The Salvation Army | Sydney, Australia</p>
-                                <p class="summary">System used: TechnologyOne - Customer Relationship Management (CRM) system.</p>
+                                <p class="org">The Salvation Army, Sydney</p>
+                                <p class="summary">System used: TechnologyOne Customer Relationship Management (CRM).</p>
                             </article>
                         </li>
                         <li>
                             <article class="role">
-                                <p class="meta"><time datetime="2019-05">May 2019</time> - <time datetime="2019-11">November 2019</time></p>
+                                <p class="meta"><time datetime="2019-05">May 2019</time> – <time datetime="2019-11">Nov 2019</time></p>
                                 <h3>Finance Officer (Contractor)</h3>
-                                <p class="org">UNSW Global Pty Limited | Corporate Services | Sydney, Australia</p>
-                                <p class="summary">Systems &amp; tools used: Oracle (PeopleSoft), Citrix (nVision), Shopify, and Microsoft Excel.</p>
+                                <p class="org">UNSW Global Pty Limited, Corporate Services, Sydney</p>
+                                <p class="summary">Systems and tools used: Oracle (PeopleSoft), Citrix (nVision), Shopify, and Microsoft Excel.</p>
                             </article>
                         </li>
                         <li>
                             <article class="role">
-                                <p class="meta"><time datetime="2018-04">April 2018</time> - <time datetime="2019-05">May 2019</time></p>
+                                <p class="meta"><time datetime="2018-04">Apr 2018</time> – <time datetime="2019-05">May 2019</time></p>
                                 <h3>Career break</h3>
-                                <p class="org">Travel &amp; Hikes around the world</p>
-                                <p class="summary">40+ countries visited, some include: Australia, Taiwan, Europe (UK, Spain, Portugal, France, Italy, Germany, Switzerland, Czech Republic, Austria, Slovenia, Slovakia, Poland, Hungary, Croatia, Netherlands, and Belgium), and South America (Peru, Colombia, Argentina, Bolivia, Paraguay, and Brazil).</p>
+                                <p class="org">Travel and hiking around the world</p>
+                                <p class="summary">40+ countries visited, including Australia, Taiwan, Europe (UK, Spain, Portugal, France, Italy, Germany, Switzerland, Czech Republic, Austria, Slovenia, Slovakia, Poland, Hungary, Croatia, Netherlands, and Belgium), and South America (Peru, Colombia, Argentina, Bolivia, Paraguay, and Brazil).</p>
                             </article>
                         </li>
                         <li>
                             <article class="role">
-                                <p class="meta"><time datetime="2016-08">August 2016</time> - <time datetime="2018-04">April 2018</time></p>
+                                <p class="meta"><time datetime="2016-08">Aug 2016</time> – <time datetime="2018-04">Apr 2018</time></p>
                                 <h3>Senior Financial Analyst</h3>
-                                <p class="org">Accenture | Buenos Aires, Argentina</p>
-                                <p class="summary">Systems &amp; tools used: SAP, Microsoft Excel, and custom internal financial dashboards.</p>
+                                <p class="org">Accenture, Buenos Aires</p>
+                                <p class="summary">Systems and tools used: SAP, Microsoft Excel, and custom internal financial dashboards.</p>
                             </article>
                         </li>
                         <li>
                             <article class="role">
-                                <p class="meta"><time datetime="2014-01">January 2014</time> - <time datetime="2016-08">August 2016</time></p>
+                                <p class="meta"><time datetime="2014-01">Jan 2014</time> – <time datetime="2016-08">Aug 2016</time></p>
                                 <h3>Investment Analyst</h3>
-                                <p class="org">Grupo Genera S.A. (Real Estate Developer) | Buenos Aires, Argentina</p>
-                                <p class="summary">Systems &amp; tools used: Microsoft Excel, and custom internal financial systems &amp; dashboards.</p>
+                                <p class="org">Grupo Genera S.A. (Real Estate Developer), Buenos Aires</p>
+                                <p class="summary">Systems and tools used: Microsoft Excel, and custom internal financial systems and dashboards.</p>
                             </article>
                         </li>
                     </ol>
@@ -273,89 +288,109 @@
             </div>
         </section>
 
+        <section class="section section-alt" id="projects" aria-labelledby="projects-h">
+            <div class="container">
+                <div class="section-head">
+                    <h2 id="projects-h">Projects</h2>
+                </div>
+
+                <article class="feature">
+                    <a class="feature-img" href="https://christian-lin.github.io/automated-dashboards/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+                        <img src="images/dashboards.webp" alt="" width="300" height="300" loading="lazy" decoding="async">
+                    </a>
+                    <div>
+                        <h3>Automated Dashboards</h3>
+                        <p>A collection of self-contained interactive dashboards. Each is a single HTML file with its data embedded, so it opens in any browser with no server or build step.</p>
+                        <ul>
+                            <li><strong>Alexa Review Insights:</strong> negative-review rates and searchable review text for 2,435 cleaned Amazon Echo and Fire TV Stick reviews.</li>
+                            <li><strong>Sales Performance 2025:</strong> revenue, margin, order outcomes and budget-vs-actual variance, cross-filtered by category, region, stock status and month.</li>
+                            <li><strong>Ten-Store Revenue Review:</strong> weekly revenue trends, a correlation heatmap, weather effects measured against each store's own baseline, and inventory turnover.</li>
+                        </ul>
+                        <p class="stack">Built with HTML, CSS, JavaScript, d3.js, React, Tailwind CSS and SVG, hosted on GitHub Pages.</p>
+                        <p class="project-links">
+                            <a class="btn btn-primary" href="https://christian-lin.github.io/automated-dashboards/" target="_blank" rel="noopener">Open the dashboards</a>
+                            <a class="btn btn-outline" href="https://github.com/Christian-Lin/automated-dashboards" target="_blank" rel="noopener">View source code</a>
+                        </p>
+                    </div>
+                </article>
+
+                <details class="earlier">
+                    <summary id="earlier-projects">Earlier projects: Full Stack Nanodegree <span>Udacity, 2020, 5 projects</span></summary>
+                    <ul class="mini-projects">
+                        <li>
+                            <img src="images/fyyur.webp" alt="" width="300" height="300" loading="lazy" decoding="async">
+                            <div>
+                                <h3><a href="https://github.com/Christian-Lin/fyyur" target="_blank" rel="noopener">Fyyur: artist booking site</a></h3>
+                                <p>A venue and artist booking site: list artists and venues, discover them, and book shows. Data models in Python backed by PostgreSQL.</p>
+                                <p class="stack">SQLAlchemy ORM, PostgreSQL, Python 3 and Flask, Flask-Migrate, HTML, CSS, JavaScript</p>
+                            </div>
+                        </li>
+                        <li>
+                            <img src="images/trivia.webp" alt="" width="300" height="300" loading="lazy" decoding="async">
+                            <div>
+                                <h3><a href="https://github.com/Christian-Lin/TriviaAPI" target="_blank" rel="noopener">Trivia API</a></h3>
+                                <p>A trivia game backend: GET, POST and DELETE endpoints connected to a PostgreSQL database, so the front end can manage and play the game.</p>
+                                <p class="stack">SQLAlchemy ORM, PostgreSQL, Python 3 and Flask, Flask-CORS, Flask-Migrate, Node.js</p>
+                            </div>
+                        </li>
+                        <li>
+                            <img src="images/coffee.webp" alt="" width="300" height="300" loading="lazy" decoding="async">
+                            <div>
+                                <h3><a href="https://github.com/Christian-Lin/CoffeeShopAPI" target="_blank" rel="noopener">Coffee Shop API</a></h3>
+                                <p>A secured REST API for a digital café, with Auth0 authentication and role-based access control.</p>
+                                <p class="stack">SQLAlchemy, Flask-SQLAlchemy, MySQL, jose (JWTs), Auth0, Node.js</p>
+                            </div>
+                        </li>
+                        <li>
+                            <img src="images/deploy.webp" alt="" width="300" height="300" loading="lazy" decoding="async">
+                            <div>
+                                <h3><a href="https://github.com/Christian-Lin/Deploy-Flask-App-to-Kubernetes-Using-EKS-master" target="_blank" rel="noopener">Flask app on Kubernetes (AWS EKS)</a></h3>
+                                <p>A Flask API containerised with Docker and deployed to a Kubernetes cluster through CodePipeline and CodeBuild. The AWS account is now closed, so it can't be run.</p>
+                                <p class="stack">Python 3 and Flask, AWS EKS, Docker, CodePipeline, CodeBuild, Gunicorn</p>
+                            </div>
+                        </li>
+                        <li>
+                            <img src="images/casting.webp" alt="" width="300" height="300" loading="lazy" decoding="async">
+                            <div>
+                                <h3><a href="https://github.com/Christian-Lin/Heroku-Capstone" target="_blank" rel="noopener">Casting Agency (capstone)</a></h3>
+                                <p>An API for a film company that manages movies and assigns actors, with Auth0 roles, tested with PostgreSQL and Postman and deployed on Heroku.</p>
+                                <p class="stack">Python 3 and Flask, SQLAlchemy, Flask-CORS, jose (JWTs), Heroku</p>
+                            </div>
+                        </li>
+                    </ul>
+                </details>
+            </div>
+        </section>
+
         <section class="section" id="skills" aria-labelledby="skills-h">
             <div class="container">
                 <div class="section-head">
-                    <h2 id="skills-h">Skills &amp; Knowledge</h2>
+                    <h2 id="skills-h">Skills</h2>
                 </div>
-                <div class="skill-groups">
-                    <div>
-                        <h3>BI &amp; Visualisation</h3>
-                        <ul class="chips">
-                            <li>Power BI</li><li>Tableau</li><li>Looker (Studio)</li><li>Datorama (Marketing Cloud Intelligence)</li><li>TapClicks</li><li>Data Analysis</li>
-                        </ul>
-                    </div>
-                    <div>
-                        <h3>Data &amp; Engineering</h3>
-                        <ul class="chips">
-                            <li>SQL (MySQL &amp; PSQL)</li><li>DBT</li><li>Fivetran</li><li>Databricks</li><li>Airflow</li><li>Redshift</li><li>AWS S3</li><li>Python</li><li>Flask</li><li>Docker</li><li>AWS</li><li>Heroku</li>
-                        </ul>
-                    </div>
-                    <div>
-                        <h3>Web &amp; Marketing Analytics</h3>
-                        <ul class="chips">
-                            <li>Google Analytics (GA4)</li><li>Google Tag Manager</li><li>A/B Testing</li><li>Voonix</li><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Node.js</li><li>Git</li><li>Git BASH</li><li>Jira</li>
-                        </ul>
-                    </div>
-                    <div>
-                        <h3>Finance &amp; Business Systems</h3>
-                        <ul class="chips">
-                            <li>Microsoft Excel</li><li>SAP</li><li>Oracle (PeopleSoft)</li><li>Citrix (nVision)</li><li>TechnologyOne (CRM)</li>
-                        </ul>
-                    </div>
-                    <div>
-                        <h3>Languages</h3>
-                        <ul class="chips">
-                            <li>Spanish</li><li>English</li><li>Chinese-Mandarin</li>
-                        </ul>
-                    </div>
-                </div>
+                <h3 class="skills-sub">Core tools</h3>
+                <ul class="core-skills">
+                    <li>Power BI</li><li>Tableau</li><li>Looker</li><li>Datorama</li><li>SQL</li><li>DBT</li><li>Databricks</li><li>GA4</li>
+                </ul>
+                <dl class="skill-list">
+                    <div><dt>BI and visualisation</dt><dd>Looker Studio, Datorama (Marketing Cloud Intelligence), TapClicks</dd></div>
+                    <div><dt>Data engineering</dt><dd>SQL (MySQL and PostgreSQL), Fivetran, Airflow, Redshift, AWS S3, Python, Docker</dd></div>
+                    <div><dt>Web and marketing analytics</dt><dd>Google Tag Manager, A/B testing, Voonix, Jira</dd></div>
+                    <div><dt>Web development</dt><dd>HTML, CSS, JavaScript, Node.js, Flask, Git, Heroku, AWS</dd></div>
+                    <div><dt>Finance systems</dt><dd>Microsoft Excel, SAP, Oracle (PeopleSoft), Citrix (nVision), TechnologyOne</dd></div>
+                    <div><dt>Languages</dt><dd>Spanish, English, Mandarin Chinese</dd></div>
+                </dl>
             </div>
         </section>
 
         <section class="section section-alt" id="about" aria-labelledby="about-h">
-            <div class="container about-grid">
+            <div class="container about">
                 <div class="section-head">
-                    <h2 id="about-h">About Me</h2>
+                    <h2 id="about-h">About me</h2>
                 </div>
-                <div>
-                    <p class="lead">Analytics &amp; BI Leader with 6+ years in data and analytics across media, web and affiliate marketing, after 5+ years in finance. Most recently Analytics Associate Director at Spark Foundry (Publicis Groupe), leading a 6-person team and building Power BI and Datorama reporting across 10+ international markets.</p>
-                    <h3 class="tagline">Numbers to Narrative Translator
-                        <span>Unlocking Big Data Insights in Finance, Web, and Affiliate Marketing</span>
-                    </h3>
-                    <details open>
-                        <summary id="aboutme1">General Background</summary>
-                        <p>
-                            With over 5 years of experience in finance and accounting, my transition into the tech and data industry over an additional 6+ years
-                            has sharpened my critical thinking and expanded my professional toolkit. Combining strong analytical skills with innovative,
-                            "outside-the-box" problem-solving, I consistently drive efficiency and tackle challenges like process automation to deliver impactful
-                            results. Leveraging SQL for data extraction, ETL processes for transformation, and visualisation tools like Power BI, Tableau, and
-                            Looker, I turn complex data into actionable insights. My strong product sense and communication skills enable me to bridge technical
-                            and business teams, ensuring that data-driven solutions align with organisational goals.
-                        </p>
-                    </details>
-                    <details>
-                        <summary id="aboutme2">As a Professional</summary>
-                        <p>
-                            I am deeply passionate about data analysis and its transformative power in uncovering insights and driving informed decisions.
-                            I thrive on solving complex problems, as I genuinely believe that the most challenging tasks offer the greatest opportunities for
-                            growth and innovation. This passion extends into my daily life - whether it's analysing spending patterns to optimise a monthly
-                            budget or evaluating fitness metrics to refine a training regimen, data serves as a cornerstone for making thoughtful, strategic
-                            decisions. By identifying trends, uncovering hidden opportunities, and turning complexity into clarity, I am dedicated to
-                            creating impactful, data-driven solutions.
-                        </p>
-                    </details>
-                    <details>
-                        <summary id="aboutme3">As an Individual</summary>
-                        <p>
-                            I bring a global perspective shaped by a multilingual upbringing in Spanish, English, and Mandarin-Chinese, complemented by a
-                            U.S. education and professional experience in Australia. These diverse experiences have not only honed my ability to adapt
-                            seamlessly to new environments but also cultivated a deep sense of open-mindedness and cultural awareness. They have fueled my
-                            growth as an individual by challenging me to embrace different perspectives, navigate complex situations, and learn rapidly in
-                            ever-changing, cross-cultural settings. This unique background has been instrumental in fostering both personal and professional
-                            development, allowing me to thrive in diverse teams and global contexts.
-                        </p>
-                    </details>
+                <div class="about-body">
+                    <p class="lead">I translate numbers into narrative: turning complex data from finance, web and affiliate marketing into reporting that business teams can act on.</p>
+                    <p>I spent five years in finance and accounting in Buenos Aires and Sydney before moving into data in 2020. Since then I've worked in media, web and affiliate analytics, using SQL for extraction, ETL for transformation, and Power BI, Tableau and Looker for visualisation, and acting as the bridge between technical and business teams.</p>
+                    <p>I grew up speaking Spanish, English and Mandarin, studied in the US and have worked in Argentina, Australia and the UK, so I'm at home in teams that span markets. Outside work I use data the same way, from budgeting to training plans.</p>
                 </div>
             </div>
         </section>
@@ -363,148 +398,44 @@
         <section class="section" id="education" aria-labelledby="education-h">
             <div class="container">
                 <div class="section-head">
-                    <h2 id="education-h">Education &amp; Certifications</h2>
+                    <h2 id="education-h">Education and certifications</h2>
                 </div>
-                <div class="cards">
-                    <article class="card" id="certifications">
-                        <h3>Google Analytics</h3>
+                <ul class="edu">
+                    <li id="certifications">
                         <p class="meta">2025</p>
-                        <h4><a href="https://drive.google.com/file/d/1AjJXi-deUtLl5U30eI_m4F7Ap2cKqa2N/view?usp=sharing" target="_blank" rel="noopener">Individual Qualification</a></h4>
-                        <p>Certifications:</p>
-                        <ul>
-                            <li>Advanced Google Analytics</li>
-                            <li>Google Analytics for Power Users</li>
-                            <li>Google Tag Manager Fundamentals</li>
-                            <li>Introduction to Data Studio</li>
-                            <li>Getting Started With Google Analytics 360</li>
-                        </ul>
-                    </article>
-                    <article class="card">
-                        <h3>Udacity</h3>
-                        <p class="meta">August 2020 &middot; <a href="https://confirm.udacity.com/A2A3GKYW" target="_blank" rel="noopener">Verified Certificate</a></p>
-                        <h4>Full Stack Web Development Nanodegree</h4>
-                        <ul>
-                            <li>SQL and Data Modelling for the Web</li>
-                            <li>API Development and Documentation</li>
-                            <li>Identity and Access Management</li>
-                            <li>Server Deployment, Containerisation and Testing</li>
-                        </ul>
-                    </article>
-                    <article class="card">
-                        <h3>University of Illinois at Urbana-Champaign</h3>
-                        <p class="meta">August 2013</p>
-                        <h4>Bachelor of Science in Economics</h4>
-                        <p>Focused on courses in Accounting, Finance, Computer Science, Economics, Mathematics, and Financial Mathematics (Actuarial Science).</p>
-                    </article>
-                </div>
+                        <div>
+                            <h3>Google Analytics Individual Qualification</h3>
+                            <p class="org">Google, <a href="https://drive.google.com/file/d/1AjJXi-deUtLl5U30eI_m4F7Ap2cKqa2N/view?usp=sharing" target="_blank" rel="noopener">view certificate</a></p>
+                            <p>Advanced Google Analytics, Google Analytics for Power Users, Google Tag Manager Fundamentals, Introduction to Data Studio, and Getting Started With Google Analytics 360.</p>
+                        </div>
+                    </li>
+                    <li>
+                        <p class="meta">2020</p>
+                        <div>
+                            <h3>Full Stack Web Development Nanodegree</h3>
+                            <p class="org">Udacity, <a href="https://confirm.udacity.com/A2A3GKYW" target="_blank" rel="noopener">verified certificate</a></p>
+                            <p>SQL and data modelling for the web, API development and documentation, identity and access management, and server deployment, containerisation and testing.</p>
+                        </div>
+                    </li>
+                    <li>
+                        <p class="meta">2013</p>
+                        <div>
+                            <h3>BSc Economics</h3>
+                            <p class="org">University of Illinois at Urbana-Champaign</p>
+                            <p>Courses in accounting, finance, computer science, economics, mathematics, and financial mathematics (actuarial science).</p>
+                        </div>
+                    </li>
+                </ul>
             </div>
         </section>
 
-        <section class="section section-alt" id="projects" aria-labelledby="projects-h">
-            <div class="container">
-                <div class="section-head">
-                    <h2 id="projects-h">Projects</h2>
-                    <p>Interactive data dashboards, plus Full Stack Web Development Nanodegree projects (Udacity, 2020).</p>
-                </div>
-                <div class="cards projects">
-                    <article class="card project">
-                        <div class="project-top">
-                            <img src="images/dashboards.webp" alt="Sales Performance dashboard thumbnail" width="300" height="300" loading="lazy" decoding="async">
-                            <h3>Automated Dashboards</h3>
-                        </div>
-                        <p>A collection of self-contained interactive dashboards, each a single HTML file with its data embedded, so it opens in any browser with no server or build step.</p>
-                        <ul>
-                            <li>Alexa Review Insights: negative-review rates and searchable review text for 2,435 cleaned Amazon Echo and Fire TV Stick reviews.</li>
-                            <li>Sales Performance 2025: revenue, margin, order outcomes and budget-vs-actual variance, cross-filtered by category, region, stock status and month.</li>
-                            <li>Ten-Store Revenue Review: weekly revenue trends, a correlation heatmap, weather effects measured against each store's own baseline, and inventory turnover.</li>
-                        </ul>
-                        <p class="stack">Tech Stack: HTML, CSS, JavaScript, d3.js, React, Tailwind CSS, SVG, and GitHub Pages.</p>
-                        <p class="project-links">
-                            <a class="project-link" href="https://christian-lin.github.io/automated-dashboards/" target="_blank" rel="noopener">View Dashboards<span class="visually-hidden">: Automated Dashboards (live)</span></a>
-                            <a class="project-link" href="https://github.com/Christian-Lin/automated-dashboards" target="_blank" rel="noopener">Source Code<span class="visually-hidden">: Automated Dashboards (GitHub)</span></a>
-                        </p>
-                    </article>
-                    <article class="card project">
-                        <div class="project-top">
-                            <img src="images/fyyur.webp" alt="Fyyur project thumbnail" width="300" height="300" loading="lazy" decoding="async">
-                            <h3>Fyyur: Artist Booking Site</h3>
-                        </div>
-                        <p>Fyyur is a musical venue and artist booking site that facilitates the discovery and bookings of shows between local performing artists and venues. This site lets you list new artists and venues, discover them, and list shows with artists as a venue owner.</p>
-                        <ul>
-                            <li>Built data models on Python to power API endpoints.</li>
-                            <li>Successfully connected backend with PostgreSQL (PSQL) database for storing, querying, and creating information about artists and venues on Fyyur.</li>
-                        </ul>
-                        <p class="stack">Tech Stack: SQLAlchemy ORM, PostgreSQL, Python3 &amp; Flask, Flask-Migrate, HTML, CSS, and JavaScript.</p>
-                        <a class="project-link" href="https://github.com/Christian-Lin/fyyur" target="_blank" rel="noopener">View Project<span class="visually-hidden">: Fyyur (GitHub)</span></a>
-                    </article>
-                    <article class="card project">
-                        <div class="project-top">
-                            <img src="images/trivia.webp" alt="Trivia API project thumbnail" width="300" height="300" loading="lazy" decoding="async">
-                            <h3>Trivia API</h3>
-                        </div>
-                        <p>This Trivia API directly ties its backend in order to allow the frontend to interact with users to allow them to manage the trivia app and play the game.</p>
-                        <ul>
-                            <li>Developed API endpoints to handle three basic HTTP methods: 'GET', 'POST', and 'DELETE'.</li>
-                            <li>Connected PSQL database with API endpoints in order to successfully interact with the frontend.</li>
-                        </ul>
-                        <p class="stack">Tech Stack: SQLAlchemy ORM, PostgreSQL, Python3 &amp; Flask, Flask-CORS, Flask-Migrate, Nodejs and Node Package Manager (NPM).</p>
-                        <a class="project-link" href="https://github.com/Christian-Lin/TriviaAPI" target="_blank" rel="noopener">View Project<span class="visually-hidden">: Trivia API (GitHub)</span></a>
-                    </article>
-                    <article class="card project">
-                        <div class="project-top">
-                            <img src="images/coffee.webp" alt="Coffee Shop project thumbnail" width="300" height="300" loading="lazy" decoding="async">
-                            <h3>Coffee Shop Full Stack API</h3>
-                        </div>
-                        <p>Digitally enabled cafe for Udacity's students.</p>
-                        <ul>
-                            <li>Implemented authentication and authorisation in Flask with Auth0.</li>
-                            <li>Designed against key security principles.</li>
-                            <li>Implemented role-based control design patterns.</li>
-                            <li>Secured a REST API.</li>
-                            <li>Applied software system risk and compliance principles.</li>
-                        </ul>
-                        <p class="stack">Tech Stack: SQLAlchemy, Flask-SQLAlchemy, MySQL, jose (JavaScript Object Signing and Encryption for JWTs), Auth0, Nodejs and Node Package Manager (NPM).</p>
-                        <a class="project-link" href="https://github.com/Christian-Lin/CoffeeShopAPI" target="_blank" rel="noopener">View Project<span class="visually-hidden">: Coffee Shop API (GitHub)</span></a>
-                    </article>
-                    <article class="card project">
-                        <div class="project-top">
-                            <img src="images/deploy.webp" alt="Kubernetes deployment project thumbnail" width="300" height="300" loading="lazy" decoding="async">
-                            <h3>Deploying a Flask App to Kubernetes using EKS</h3>
-                        </div>
-                        <p>Heavy backend project to show core concepts of server deployment, containerisation, and testing.</p>
-                        <ul>
-                            <li>Containerised and deployed a Flask API to a Kubernetes cluster.</li>
-                            <li>Containerisation with Docker.</li>
-                            <li>Server deployment with AWS EKS, CodePipeline, and CodeBuild.</li>
-                            <li>Deployed app with Gunicorn using JWTs.</li>
-                        </ul>
-                        <p class="stack">Tech Stack: Python3 &amp; Flask, AWS (EKS), Docker, CodePipeline, and CodeBuild.</p>
-                        <p class="stack">NOTE: this project cannot be tested since the AWS account was closed.</p>
-                        <a class="project-link" href="https://github.com/Christian-Lin/Deploy-Flask-App-to-Kubernetes-Using-EKS-master" target="_blank" rel="noopener">View Project<span class="visually-hidden">: Flask on Kubernetes (GitHub)</span></a>
-                    </article>
-                    <article class="card project">
-                        <div class="project-top">
-                            <img src="images/casting.webp" alt="Casting Agency project thumbnail" width="300" height="300" loading="lazy" decoding="async">
-                            <h3>Casting Agency</h3>
-                        </div>
-                        <p>Capstone project for Udacity's Full Stack Development course. The Casting Agency models a company that is responsible for creating movies and managing and assigning actors to those movies. Full integration of the course's knowledge - deployed on Heroku.</p>
-                        <ul>
-                            <li>Built data models on Python to power and handle API endpoints.</li>
-                            <li>Implemented authentication and authorisation in Flask with Auth0.</li>
-                            <li>Local testing with PSQL and Postman.</li>
-                            <li>Server deployment with Heroku.</li>
-                        </ul>
-                        <p class="stack">Tech Stack: Python3 &amp; Flask, SQLAlchemy, Flask-CORS, jose (for JWTs), and Heroku.</p>
-                        <a class="project-link" href="https://github.com/Christian-Lin/Heroku-Capstone" target="_blank" rel="noopener">View Project<span class="visually-hidden">: Casting Agency (GitHub)</span></a>
-                    </article>
-                </div>
-            </div>
-        </section>
-
-        <section class="section" id="contact" aria-labelledby="contact-h">
-            <div class="container">
-                <div class="section-head">
-                    <h2 id="contact-h">Contact Me</h2>
+        <section class="section section-alt" id="contact" aria-labelledby="contact-h">
+            <div class="container contact">
+                <div class="contact-intro">
+                    <div class="section-head">
+                        <h2 id="contact-h">Contact me</h2>
+                    </div>
+                    <p>I'm looking for Analytics and BI lead roles in London. Send a message here and I'll reply by email, or message me on <a href="https://www.linkedin.com/in/christianlin-profile/" target="_blank" rel="noopener">LinkedIn</a>.</p>
                 </div>
                 <form id="contact-form" class="contact-form" method="POST" action="https://formspree.io/f/xbjzepwv">
                     <div class="hp" aria-hidden="true">
@@ -514,13 +445,13 @@
                     <input type="hidden" name="_subject" value="Contact request from personal website">
                     <div>
                         <label for="email">Your email</label>
-                        <input type="email" id="email" name="_replyto" autocomplete="email" placeholder="Please enter your email here" required>
+                        <input type="email" id="email" name="_replyto" autocomplete="email" required>
                     </div>
                     <div>
                         <label for="message">Message</label>
-                        <textarea id="message" name="message" placeholder="Leave a message and I will reply as soon as possible" required></textarea>
+                        <textarea id="message" name="message" required></textarea>
                     </div>
-                    <button id="sendMessage" class="btn btn-primary" type="submit">Send</button>
+                    <button id="sendMessage" class="btn btn-primary" type="submit">Send message</button>
                     <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
                 </form>
             </div>
