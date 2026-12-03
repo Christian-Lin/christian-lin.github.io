@@ -433,6 +433,7 @@ details.earlier {
   .stack { color: var(--muted); font-size: var(--step--1); }
   ul { margin-bottom: var(--space-4); }
   .project-link { margin-top: auto; font-weight: 700; }
+  .project-links { margin: auto 0 0; display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); }
 }
 
 // ---------- 13. Contact ----------
